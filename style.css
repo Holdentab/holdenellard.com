@@ -109,7 +109,7 @@ dialog.full{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0}
 #list button{width:100%;display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:center;text-align:left;background:none;border:0;border-bottom:1px solid light-dark(#19171530,#ece9df30);padding:8px 0;cursor:pointer;min-height:76px}
 #list button:hover b{font-style:italic}
 #list b{display:block;color:var(--ink);font:400 21px/1.1 var(--serif)}#list span{font-size:14px;color:var(--soft)}
-#list .th{width:40px;height:60px;background:var(--c) 0 0/800px 960px;display:block}
+#list .th{width:40px;height:60px;background:var(--c) 0 0/800px auto;display:block}
 
 #load{width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:1px solid var(--line);border-radius:7px;padding:24px}
 #load::backdrop{background:#0009}

@@ -16,7 +16,7 @@ const short = t => t.length <= 32 ? t : t.split(/: | \(/)[0];
 const rest = t => t.slice(short(t).length).replace(/^[: ]+/, "");
 const last = a => a.split(",")[0].trim().split(" ").at(-1);
 function look(b) {
-  const a = Object.hasOwn(ART, b[2] || "") ? ART[b[2]] : null, h = hash(key(b)), k = INKS[h % INKS.length];
+  const a = Object.hasOwn(ART, id(b)) ? ART[id(b)] : null, h = hash(key(b)), k = INKS[h % INKS.length];
   return a ? {c: a[0], i: a[1], d: a[2], l: a[3], r: a[4], pages: a[5], h, n: a[6], img: cover(a[6])}
            : {c: k[0], i: k[1], d: "#1d1b19", l: "#e9e4d8", r: .66, pages: 0, h};
 }
@@ -43,7 +43,7 @@ try {
       for (const k in NAMES) s[k] = s[k].filter(x => id(x) !== id(b));
       fresh[n].push(copy(b));
     }
-    state = {want: [...s.want, ...fresh.want], read: [...fresh.read, ...s.read]};
+    state = {want: [...s.want, ...fresh.want], read: [...fresh.read.filter(b => b[3]), ...s.read, ...fresh.read.filter(b => !b[3])]};
   }
 } catch {}
 function save() { try { localStorage.setItem(KEY, JSON.stringify({...state, base: built().map(([n, b]) => n + "/" + id(b))})); } catch {} }
