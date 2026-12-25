@@ -1,6 +1,15 @@
 // The books. Each row is [title, author, Amazon id] and, for books read, the date bought.
 const START = {
 want: [
+  ["Songs of the Doomed: More Notes on the Death of the American Dream", "Hunter S. Thompson", "0743240995"],
+  ["Screwjack", "Hunter S. Thompson", "0684873214"],
+  ["Generation of Swine: Tales of Shame and Degradation in the ’80s", "Hunter S. Thompson", "0743250443"],
+  ["The Curse of Lono", "Hunter S. Thompson, Ralph Steadman", "3836548968"],
+  ["Better Than Sex: Confessions of a Political Junkie", "Hunter S. Thompson", "0345396359"],
+  ["The Proud Highway: Saga of a Desperate Southern Gentleman, 1955–1967", "Hunter S. Thompson", "0345377966"],
+  ["Fear and Loathing in America: The Brutal Odyssey of an Outlaw Journalist", "Hunter S. Thompson", "0684873168"],
+  ["Kingdom of Fear: Loathsome Secrets of a Star-Crossed Child in the Final Days of the American Century", "Hunter S. Thompson", "0684873249"],
+  ["Hey Rube: Blood Sport, the Bush Doctrine, and the Downward Spiral of Dumbness", "Hunter S. Thompson", "0684873206"],
   ["The Nord Stream Conspiracy: The Inside Story of the Explosions That Shook the World", "Bojan Pancevski", "1250410436"],
   ["American Kingpin: The Epic Hunt for the Criminal Mastermind Behind the Silk Road", "Nick Bilton", "0143129023"],
   ["The Adventures of Tom Sawyer", "Mark Twain, Truman Williams", "1948132826"],
@@ -405,15 +414,6 @@ read: [
   ["The Great Shark Hunt: Strange Tales from a Strange Time", "Hunter S. Thompson", "0743250451"],
   ["Hell’s Angels: A Strange and Terrible Saga", "Hunter S. Thompson", "0345410084"],
   ["Fear and Loathing on the Campaign Trail ’72", "Hunter S. Thompson", "1451691572"],
-  ["The Curse of Lono", "Hunter S. Thompson, Ralph Steadman", "3836548968"],
-  ["Generation of Swine: Tales of Shame and Degradation in the ’80s", "Hunter S. Thompson", "0743250443"],
-  ["Songs of the Doomed: More Notes on the Death of the American Dream", "Hunter S. Thompson", "0743240995"],
-  ["Screwjack", "Hunter S. Thompson", "0684873214"],
-  ["Better Than Sex: Confessions of a Political Junkie", "Hunter S. Thompson", "0345396359"],
-  ["The Proud Highway: Saga of a Desperate Southern Gentleman, 1955–1967", "Hunter S. Thompson", "0345377966"],
-  ["Fear and Loathing in America: The Brutal Odyssey of an Outlaw Journalist", "Hunter S. Thompson", "0684873168"],
-  ["Kingdom of Fear: Loathsome Secrets of a Star-Crossed Child in the Final Days of the American Century", "Hunter S. Thompson", "0684873249"],
-  ["Hey Rube: Blood Sport, the Bush Doctrine, and the Downward Spiral of Dumbness", "Hunter S. Thompson", "0684873206"],
   ["Fear and Loathing at Rolling Stone: The Essential Writing of Hunter S. Thompson", "Hunter S. Thompson", "1439165963"]
 ]};
 // Looks, by Amazon id, or by title and author where there is none: [spine, lettering, dark ground, light ink, cover width ÷ height, pages, place in the cover sheets]. No row means no cover was found.
