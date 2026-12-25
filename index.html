@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My bookshelf</title>
+<meta name="description" content="A 3D bookshelf: the books I want to read, and the ones I’ve read lately.">
+<meta property="og:title" content="My bookshelf">
+<meta property="og:description" content="A 3D bookshelf: the books I want to read, and the ones I’ve read lately.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://holdenellard.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23b83a2b' d='M2 2h3v12H2z'/%3E%3Cpath fill='%23315f78' d='M6 4h3v10H6z'/%3E%3Cpath fill='%23d9a531' d='M10 3h4v11h-4z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Hanken+Grotesk:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>My bookshelf</h1>
+  <button class="k" id="b-find">[ Find ]</button>
+  <button class="k" id="b-pick">[ Shuffle ]</button>
+  <button class="k" id="b-add">[ Add ]</button>
+</header>
+<main>
+  <section class="shelf" id="want" aria-label="Want to read"></section>
+  <section class="shelf" id="read" aria-label="Recent reads"></section>
+  <section id="latest" aria-label="Last four">
+    <div class="pin"><div class="label m"><h2 class="m">[ Last four ]</h2></div><div class="mq"></div></div>
+    <div id="panels"></div>
+  </section>
+</main>
+<footer><p id="sum"></p><button class="k" id="undo" hidden>[ Undo last change ]</button></footer>
+
+<dialog id="view" class="full" aria-label="Book details"></dialog>
+<dialog id="find" class="full" aria-label="Find a book">
+  <form id="ff"><input id="q" type="search" autocomplete="off" placeholder="Title or author" aria-label="Title or author"><button class="k" type="button" data-shut>[ Close ]</button></form>
+  <div id="list"></div>
+</dialog>
+<dialog id="load" aria-labelledby="lh">
+  <h2 id="lh">Add books from Amazon</h2>
+  <ol>
+    <li>Wishlist: open it, scroll to the bottom, select all, copy, and paste below.</li>
+    <li>Orders: choose an order history CSV. Printed books are picked out by ISBN; Kindle books need pasting.</li>
+    <li>Or type one book per line, as Title by Author.</li>
+  </ol>
+  <p><label for="to">Put them on</label> <select id="to"><option value="want">Want to read</option><option value="read">Recent reads</option></select></p>
+  <label for="txt">Paste books</label><textarea id="txt"></textarea>
+  <p><label for="csv">Order history CSV</label><br><input id="csv" type="file" accept=".csv,text/csv"></p>
+  <p id="msg" role="status"></p>
+  <div class="row"><button class="pill on" id="go">Add to shelf</button><button class="pill" data-shut>Close</button></div>
+</dialog>
+<div id="toast" role="status" hidden><span></span><button class="k">[ Undo ]</button></div>
+
+<script src="books.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
