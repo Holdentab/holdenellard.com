@@ -4,14 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My bookshelf</title>
-<meta name="description" content="A 3D bookshelf: the books I want to read, and the ones I’ve read lately.">
+<meta name="description" content="A 3D bookshelf: the books I’ve read lately, and the ones I want to read.">
 <meta property="og:title" content="My bookshelf">
-<meta property="og:description" content="A 3D bookshelf: the books I want to read, and the ones I’ve read lately.">
+<meta property="og:description" content="A 3D bookshelf: the books I’ve read lately, and the ones I want to read.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://holdenellard.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23b83a2b' d='M2 2h3v12H2z'/%3E%3Cpath fill='%23315f78' d='M6 4h3v10H6z'/%3E%3Cpath fill='%23d9a531' d='M10 3h4v11h-4z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Hanken+Grotesk:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -22,10 +21,10 @@
   <button class="k" id="b-add">[ Add ]</button>
 </header>
 <main>
-  <section class="shelf" id="want" aria-label="Want to read"></section>
   <section class="shelf" id="read" aria-label="Recent reads"></section>
-  <section id="latest" aria-label="Last four">
-    <div class="pin"><div class="label m"><h2 class="m">[ Last four ]</h2></div><div class="mq"></div></div>
+  <section class="shelf" id="want" aria-label="Want to read"></section>
+  <section id="latest" aria-label="Last four read">
+    <div class="pin"><div class="label m"><h2 class="m">[ Last four read ]</h2></div><div class="mq"></div></div>
     <div id="panels"></div>
   </section>
 </main>

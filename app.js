@@ -4,7 +4,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0)
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const lerp = (a, b, f) => a + (b - a) * f;
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
-const NAMES = {want: "Want to read", read: "Recent reads"}, KEY = "bookshelf-v1";
+const NAMES = {read: "Recent reads", want: "Want to read"}, KEY = "bookshelf-v1";
 const copy = x => JSON.parse(JSON.stringify(x));
 
 /* ---------- books ---------- */
@@ -43,7 +43,11 @@ try {
       for (const k in NAMES) s[k] = s[k].filter(x => id(x) !== id(b));
       fresh[n].push(copy(b));
     }
-    state = {want: [...s.want, ...fresh.want], read: [...fresh.read.filter(b => b[3]), ...s.read, ...fresh.read.filter(b => !b[3])]};
+    // Books someone added or moved stay at the front; the rest follow the order in books.js.
+    for (const n in NAMES) {
+      const at = new Map(START[n].map((b, i) => [id(b), i])), rank = b => at.get(id(b)) ?? -1;
+      state[n] = [...s[n], ...fresh[n]].sort((a, b) => rank(a) - rank(b));
+    }
   }
 } catch {}
 function save() { try { localStorage.setItem(KEY, JSON.stringify({...state, base: built().map(([n, b]) => n + "/" + id(b))})); } catch {} }
@@ -421,6 +425,11 @@ function refresh() {
 }
 refresh();
 document.fonts?.ready.then(refresh);
+// Fonts load after the shelf is up, so a slow font server never leaves the page blank.
+const fonts = document.createElement("link");
+fonts.rel = "stylesheet"; fonts.href = "https://fonts.googleapis.com/css2?family=DM+Mono&family=Hanken+Grotesk:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap";
+fonts.onload = () => { refresh(); Promise.all(['16px "DM Mono"', '16px "Hanken Grotesk"', '40px "Instrument Serif"', 'italic 40px "Instrument Serif"'].map(f => document.fonts.load(f))).then(refresh).catch(() => {}); };
+document.head.append(fonts);
 let wide = innerWidth;
 addEventListener("resize", () => { if (innerWidth !== wide) { wide = innerWidth; drawLatest(); if (view.open && seen) open(seen.s, seen.i); } });
 }
